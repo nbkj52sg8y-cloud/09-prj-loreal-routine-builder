@@ -1,4 +1,16 @@
 /* —— basic reset —— */
+:root {
+  --brand-red: #ff003b;
+  --brand-gold: #e3a535;
+  --deep-red: #c9002e;
+  --ink: #292524;
+  --muted-ink: #665f5d;
+  --warm-white: #fbf8f6;
+  --soft-pink: #fff1f4;
+  --soft-gold: #fff7e8;
+  --line: #e7ded9;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,32 +20,33 @@
 /* —— body + fonts —— */
 body {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
-  color: #333;
+  color: var(--ink);
   display: flex;
   justify-content: center;
+  background: var(--warm-white);
 }
 
 .page-wrapper {
   width: 90%;
-  max-width: 900px;
+  max-width: 1000px;
 }
 
 /* header */
 .site-header {
   text-align: center;
-  padding-top: 50px;
-  padding-bottom: 10px;
+  padding: 42px 0 22px;
+  border-bottom: 3px solid var(--brand-red);
 }
 
 .logo {
-  width: 250px;
+  width: min(250px, 70%);
   margin-bottom: 15px;
 }
 
 .site-title {
-  font-size: 22px;
-  font-weight: 500;
-  margin-bottom: 10px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* category filter */
@@ -46,34 +59,40 @@ body {
   width: 100%;
   padding: 16px;
   font-size: 18px;
-  border: 2px solid #000;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   cursor: pointer;
-  background-color: white;
+  background-color: #fff;
+  color: var(--ink);
   font-weight: 500;
+  box-shadow: 0 4px 14px rgb(41 37 36 / 5%);
 }
 
-.search-section select:focus {
-  outline: none;
-  border-color: #666;
+.search-section select:focus-visible {
+  outline: 3px solid var(--brand-red);
+  outline-offset: 2px;
 }
 
 /* chat section */
 .chatbox {
   margin: 40px 0;
-  border: 2px solid #000;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand-gold);
+  border-radius: 14px;
   padding: 26px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(41 37 36 / 6%);
 }
 
 .chatbox h2 {
   font-size: 20px;
   margin-bottom: 20px;
+  color: var(--deep-red);
 }
 
 .chat-note {
   margin: -8px 0 16px;
-  color: #666;
+  color: var(--muted-ink);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -84,20 +103,27 @@ body {
   line-height: 1.5;
   height: 250px;
   overflow-y: auto;
-  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffaf8;
   margin-bottom: 20px;
 }
 
 .chat-message {
   margin-bottom: 12px;
   padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: #fff;
 }
 
+.chat-assistant {
+  border-left: 3px solid var(--brand-red);
+}
+
 .chat-user {
-  background: #f2f2f2;
+  border-color: #eed7ad;
+  background: var(--soft-gold);
 }
 
 .chat-speaker {
@@ -129,7 +155,10 @@ body {
   width: 100%;
   text-align: center;
   padding: 40px;
-  color: #666;
+  border: 1px dashed var(--brand-gold);
+  border-radius: 12px;
+  background: var(--soft-gold);
+  color: var(--muted-ink);
   font-size: 18px;
 }
 
@@ -145,18 +174,20 @@ body {
   padding: 12px;
   font-size: 18px;
   border: none;
-  border-bottom: 2px solid #ccc;
+  border-bottom: 2px solid var(--line);
   background: transparent;
+  color: var(--ink);
 }
 
-.chat-form input:focus {
-  outline: none;
-  border-bottom-color: #000;
+.chat-form input:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+  border-bottom-color: var(--brand-red);
 }
 
 .chat-form button {
   font-size: 18px;
-  background: #000;
+  background: var(--deep-red);
   color: #fff;
   border: none;
   padding: 12px;
@@ -167,14 +198,15 @@ body {
   justify-content: center;
   cursor: pointer;
   transition: background 0.3s;
+  border-radius: 8px;
 }
 
 .chat-form button:hover {
-  background: #666666;
+  background: #a90028;
 }
 
-.chat-form button:focus {
-  outline: 2px solid #000;
+.chat-form button:focus-visible {
+  outline: 3px solid var(--brand-gold);
   outline-offset: 2px;
 }
 
@@ -196,7 +228,7 @@ body {
   margin: 60px 0 40px;
   text-align: center;
   font-size: 14px;
-  color: #666;
+  color: var(--muted-ink);
 }
 
 .site-footer nav {
@@ -205,12 +237,13 @@ body {
 
 .site-footer a {
   margin: 0 8px;
-  color: #000;
+  color: var(--deep-red);
   text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: #666666;
+  color: var(--brand-red);
+  text-decoration: underline;
 }
 
 /* products grid */
@@ -228,9 +261,9 @@ body {
 .product-card {
   width: 100%;
   position: relative;
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
   padding: 15px;
-  border-radius: 4px;
+  border-radius: 10px 10px 0 0;
   display: flex;
   gap: 15px;
   min-height: 160px;
@@ -239,12 +272,17 @@ body {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  border-color: var(--brand-gold);
+  box-shadow: 0 4px 14px rgb(41 37 36 / 8%);
 }
 
 .product-card[aria-pressed="true"] {
-  border: 2px solid #000;
-  background-color: #f2f2f2;
+  border: 2px solid var(--brand-red);
+  background-color: var(--soft-pink);
 }
 
 .product-card[aria-pressed="true"]::after {
@@ -254,14 +292,14 @@ body {
   right: 8px;
   padding: 4px 7px;
   border-radius: 4px;
-  background: #000;
+  background: var(--deep-red);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
 }
 
 .product-card:focus-visible {
-  outline: 2px solid #666;
+  outline: 3px solid var(--brand-red);
   outline-offset: 3px;
 }
 
@@ -289,15 +327,15 @@ body {
 .product-card .product-brand {
   display: block;
   font-size: 14px;
-  color: #666;
+  color: var(--muted-ink);
 }
 
 .product-description {
   padding: 12px 15px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
   border-top: 0;
-  border-radius: 0 0 4px 4px;
-  background: #f7f7f7;
+  border-radius: 0 0 10px 10px;
+  background: var(--soft-gold);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -306,13 +344,17 @@ body {
 .selected-products {
   margin: 40px 0;
   padding: 20px;
-  border: 2px solid #000;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand-red);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(41 37 36 / 6%);
 }
 
 .selected-products h2 {
   font-size: 20px;
   margin-bottom: 20px;
+  color: var(--deep-red);
 }
 
 #selectedProductsList {
@@ -326,9 +368,9 @@ body {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: none;
-  border-radius: 4px;
-  background: #f2f2f2;
+  border: 1px solid #eed7ad;
+  border-radius: 6px;
+  background: var(--soft-gold);
   color: inherit;
   font: inherit;
   font-size: 14px;
@@ -336,11 +378,12 @@ body {
 }
 
 .selected-product:hover {
-  background: #e5e5e5;
+  border-color: var(--brand-red);
+  background: var(--soft-pink);
 }
 
 .selected-product:focus-visible {
-  outline: 2px solid #666;
+  outline: 3px solid var(--brand-red);
   outline-offset: 2px;
 }
 
@@ -351,7 +394,7 @@ body {
 
 .selection-storage-status {
   margin-top: 10px;
-  color: #8b0000;
+  color: var(--deep-red);
   font-size: 14px;
 }
 
@@ -359,10 +402,10 @@ body {
   width: 100%;
   margin-top: 16px;
   padding: 12px;
-  border: 1px solid #666;
-  border-radius: 6px;
+  border: 1px solid var(--deep-red);
+  border-radius: 8px;
   background: #fff;
-  color: #333;
+  color: var(--deep-red);
   font: inherit;
   cursor: pointer;
 }
@@ -372,6 +415,16 @@ body {
   opacity: 0.55;
 }
 
+.clear-selections-btn:not(:disabled):hover {
+  background: var(--soft-pink);
+}
+
+.clear-selections-btn:focus-visible,
+.generate-btn:focus-visible {
+  outline: 3px solid var(--brand-gold);
+  outline-offset: 3px;
+}
+
 .generate-btn {
   width: 100%;
   margin-top: 20px;
@@ -379,7 +432,7 @@ body {
   font-size: 18px;
   font-weight: 500;
   color: #fff;
-  background: #000;
+  background: var(--deep-red);
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -387,9 +440,34 @@ body {
 }
 
 .generate-btn:hover {
-  background: #666;
+  background: #a90028;
 }
 
 .generate-btn i {
   margin-right: 8px;
+}
+
+@media (max-width: 720px) {
+  .product-item {
+    flex-basis: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 520px) {
+  .page-wrapper {
+    width: 92%;
+  }
+
+  .product-item {
+    flex-basis: 100%;
+  }
+
+  .chatbox {
+    padding: 18px;
+  }
+
+  .chat-window {
+    padding: 14px;
+    font-size: 16px;
+  }
 }
