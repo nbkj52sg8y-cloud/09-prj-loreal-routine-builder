@@ -29,13 +29,16 @@ function displayProducts(products) {
       (product) => {
         const isSelected = selectedProducts.has(product.id);
         return `
-    <button type="button" class="product-card" data-product-id="${product.id}" aria-pressed="${isSelected}">
-      <img src="${product.image}" alt="${product.name}">
+    <div class="product-item">
+      <button type="button" class="product-card" data-product-id="${product.id}" aria-pressed="${isSelected}">
+        <img src="${product.image}" alt="${product.name}">
         <span class="product-info">
           <span class="product-name">${product.name}</span>
           <span class="product-brand">${product.brand}</span>
         </span>
-    </button>
+      </button>
+      <p class="product-description">${product.description}</p>
+    </div>
   `;
       }
     )

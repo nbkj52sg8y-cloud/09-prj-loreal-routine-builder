@@ -178,8 +178,12 @@ body {
   margin: 30px 0;
 }
 
-.product-card {
+.product-item {
   flex: 0 1 calc(33.333% - 14px);
+}
+
+.product-card {
+  width: 100%;
   position: relative;
   border: 1px solid #ccc;
   padding: 15px;
@@ -243,6 +247,16 @@ body {
   display: block;
   font-size: 14px;
   color: #666;
+}
+
+.product-description {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: #f7f7f7;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* selected products */
