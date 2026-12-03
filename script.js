@@ -3,9 +3,24 @@ const categoryFilter = document.getElementById("categoryFilter");
 const productsContainer = document.getElementById("productsContainer");
 const chatForm = document.getElementById("chatForm");
 const chatWindow = document.getElementById("chatWindow");
+const generateRoutineButton = document.getElementById("generateRoutine");
 const selectedProductsList = document.getElementById("selectedProductsList");
 const selectedProducts = new Map();
 let displayedProducts = new Map();
+
+/* Put selected products into a simple routine order without using an API */
+const routineSteps = {
+  cleanser: { order: 1, label: "Cleanse" },
+  skincare: { order: 2, label: "Apply skincare treatment" },
+  moisturizer: { order: 3, label: "Moisturize" },
+  suncare: { order: 4, label: "Apply sun protection" },
+  haircare: { order: 5, label: "Care for your hair" },
+  "hair color": { order: 6, label: "Color your hair" },
+  "hair styling": { order: 7, label: "Style your hair" },
+  makeup: { order: 8, label: "Apply makeup" },
+  "men's grooming": { order: 9, label: "Groom" },
+  fragrance: { order: 10, label: "Finish with fragrance" },
+};
 
 /* Show initial placeholder until user selects a category */
 productsContainer.innerHTML = `
@@ -115,6 +130,63 @@ selectedProductsList.addEventListener("click", (e) => {
   if (!product) return;
 
   setProductSelected(product, false);
+});
+
+/* Build and display a routine using only the selected product data */
+generateRoutineButton.addEventListener("click", () => {
+  chatWindow.replaceChildren();
+
+  const products = Array.from(selectedProducts.values()).sort((first, second) => {
+    const firstOrder = routineSteps[first.category]?.order ?? 11;
+    const secondOrder = routineSteps[second.category]?.order ?? 11;
+    return firstOrder - secondOrder;
+  });
+
+  if (products.length === 0) {
+    chatWindow.textContent = "Select at least one product to generate a routine.";
+    return;
+  }
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Your product routine";
+  chatWindow.appendChild(heading);
+
+  const productsByCategory = new Map();
+  products.forEach((product) => {
+    if (!productsByCategory.has(product.category)) {
+      productsByCategory.set(product.category, []);
+    }
+    productsByCategory.get(product.category).push(product);
+  });
+
+  const categories = Array.from(productsByCategory.keys()).sort((first, second) => {
+    const firstOrder = routineSteps[first]?.order ?? 11;
+    const secondOrder = routineSteps[second]?.order ?? 11;
+    return firstOrder - secondOrder;
+  });
+  const routineList = document.createElement("ol");
+
+  categories.forEach((category) => {
+    const step = routineSteps[category] || {
+      label: `Use these ${category} products`,
+    };
+    const listItem = document.createElement("li");
+    const stepLabel = document.createElement("strong");
+    stepLabel.textContent = `${step.label}: `;
+    listItem.appendChild(stepLabel);
+
+    const productList = document.createElement("ul");
+    productsByCategory.get(category).forEach((product) => {
+      const productItem = document.createElement("li");
+      productItem.textContent =
+        `${product.name} by ${product.brand}. ${product.description}`;
+      productList.appendChild(productItem);
+    });
+    listItem.appendChild(productList);
+    routineList.appendChild(listItem);
+  });
+
+  chatWindow.appendChild(routineList);
 });
 
 /* Filter and display products when category changes */

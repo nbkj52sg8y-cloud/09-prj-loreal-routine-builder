@@ -81,6 +81,20 @@ body {
   margin-bottom: 20px;
 }
 
+.chat-window h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.chat-window ol,
+.chat-window ul {
+  padding-left: 24px;
+}
+
+.chat-window li {
+  margin-bottom: 12px;
+}
+
 /* placeholder message */
 .placeholder-message {
   width: 100%;
